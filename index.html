@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ChristmasForge">
+    <meta name="theme-color" content="#165B33">
+    <!-- Add dark mode support and fallback for browsers like Firefox and Opera -->
+    <meta name="theme-color" content="#165B33" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <title>ChristmasForge - Holiday Dinner Orchestration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --christmas-red: #C41E3A;
+            --christmas-green: #165B33;
+            --christmas-gold: #FFD700;
+            --christmas-white: #FFFFFF;
+            --snow: #F0F8FF;
+            --holly: #228B22;
+            --berry: #DC143C;
+            --pine: #0F5132;
+            --tinsel-silver: #C0C0C0;
+        }
+
+        * {
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #0F5132 0%, #165B33 50%, #0F5132 100%);
+            color: var(--christmas-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Snowflakes animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: 0;
+            width: 100%;
+            height: 150%;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 85%, white, transparent),
+                radial-gradient(2px 2px at 15% 95%, white, transparent);
+            background-size: 200% 200%;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: snow 20s linear infinite;
+        }
+
+        @keyframes snow {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50%); }
+        }
+
+        /* Twinkling lights */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle, var(--christmas-red) 1px, transparent 1px),
+                radial-gradient(circle, var(--christmas-gold) 1px, transparent 1px),
+                radial-gradient(circle, var(--christmas-green) 1px, transparent 1px),
+                radial-gradient(circle, var(--christmas-white) 1px, transparent 1px);
+            background-size: 100px 50px, 120px 60px, 90px 55px, 110px 65px;
+            background-position: 0 0, 40px 20px, 80px 10px, 20px 30px;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.3), rgba(22, 91, 51, 0.3));
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            border: 3px solid var(--christmas-gold);
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Christmas baubles decoration */
+        header::before {
+            content: '🎄';
+            position: absolute;
+            left: 5%;
+            top: 20%;
+            font-size: 4rem;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        header::after {
+            content: '🎄';
+            position: absolute;
+            right: 5%;
+            top: 20%;
+            font-size: 4rem;
+            animation: sway 3s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--christmas-red), var(--christmas-gold), var(--christmas-green), var(--christmas-red));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            display: inline-block;
+            animation: shimmer 5s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        h1::after {
+            content: '✨';
+            position: absolute;
+            top: -20px;
+            right: -30px;
+            font-size: 2rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.5; transform: scale(1.2) rotate(180deg); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--christmas-gold);
+            font-style: italic;
+            margin-top: 1.5rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .tagline {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: var(--snow);
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .control-panel {
+            background: linear-gradient(145deg, rgba(196, 30, 58, 0.2), rgba(22, 91, 51, 0.2));
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 3px solid var(--christmas-gold);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.4),
+                0 0 20px rgba(255, 215, 0, 0.3);
+            animation: fadeIn 1s ease-out 0.3s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Tinsel decoration */
+        .control-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--christmas-red) 0px,
+                var(--christmas-gold) 20px,
+                var(--christmas-green) 40px,
+                var(--tinsel-silver) 60px,
+                var(--christmas-red) 80px
+            );
+            animation: tinselSlide 3s linear infinite;
+        }
+
+        .control-panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--christmas-green) 0px,
+                var(--tinsel-silver) 20px,
+                var(--christmas-red) 40px,
+                var(--christmas-gold) 60px,
+                var(--christmas-green) 80px
+            );
+            animation: tinselSlide 3s linear infinite reverse;
+        }
+
+        @keyframes tinselSlide {
+            0% { background-position: 0 0; }
+            100% { background-position: 80px 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--christmas-gold);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--christmas-red);
+            padding-left: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-field {
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--christmas-gold);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--christmas-gold);
+            border-radius: 8px;
+            color: var(--pine);
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--christmas-red);
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .button {
+            background: linear-gradient(135deg, var(--christmas-red) 0%, #8B0000 100%);
+            color: var(--christmas-white);
+            border: 2px solid var(--christmas-gold);
+            padding: 1rem 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 4px 15px rgba(196, 30, 58, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .button:hover::before {
+            left: 100%;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 20px rgba(196, 30, 58, 0.6),
+                0 0 30px rgba(255, 215, 0, 0.5);
+            border-color: var(--christmas-gold);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .dishes-section {
+            margin-top: 2rem;
+        }
+
+        .dish-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+            border: 2px solid var(--christmas-gold);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Christmas bauble decorations on cards */
+        .dish-card::before {
+            content: '🎄';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .dish-card:hover {
+            border-color: var(--christmas-red);
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            box-shadow: 
+                0 6px 15px rgba(0,0,0,0.4),
+                0 0 20px rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .dish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .dish-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--christmas-gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .remove-dish {
+            background: var(--christmas-red);
+            color: white;
+            border: 2px solid var(--christmas-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .remove-dish:hover {
+            background: #8B0000;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(196, 30, 58, 0.5);
+        }
+
+        .dish-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .add-dish-btn {
+            background: linear-gradient(135deg, var(--christmas-green) 0%, var(--pine) 100%);
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .add-dish-btn:hover {
+            box-shadow: 
+                0 6px 20px rgba(22, 91, 51, 0.6),
+                0 0 30px rgba(34, 139, 34, 0.4);
+        }
+
+        #timeline {
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        .timeline-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+            border: 3px solid var(--christmas-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        /* Christmas bauble on timeline cards */
+        .timeline-card::before {
+            content: '🔴';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        .timeline-card:nth-child(2n)::before {
+            content: '🟢';
+        }
+
+        .timeline-card:nth-child(3n)::before {
+            content: '🟡';
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .timeline-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--christmas-red), var(--christmas-gold), var(--christmas-green));
+            transition: width 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--christmas-red);
+            box-shadow: 
+                0 8px 20px rgba(0,0,0,0.5),
+                0 0 25px rgba(255, 215, 0, 0.3);
+            transform: translateX(5px);
+        }
+
+        .timeline-card:hover::after {
+            width: 10px;
+        }
+
+        .timeline-time {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--christmas-gold);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .timeline-action {
+            font-size: 1.3rem;
+            color: var(--christmas-white);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-details {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+        }
+
+        .quality-indicator {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            border: 1px solid var(--christmas-gold);
+        }
+
+        .quality-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .quality-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--christmas-red), var(--christmas-gold), var(--christmas-green));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .live-tracker {
+            background: linear-gradient(145deg, rgba(196, 30, 58, 0.3), rgba(22, 91, 51, 0.3));
+            border: 3px solid var(--christmas-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            display: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.5),
+                0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Holly decoration */
+        .live-tracker::before {
+            content: '🎅';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+            animation: wave 3s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .live-tracker.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .countdown {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--christmas-gold);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            text-shadow: 
+                3px 3px 6px rgba(0,0,0,0.5),
+                0 0 20px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .status-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--christmas-gold);
+            border: 2px solid var(--christmas-gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .status-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        .status-dish {
+            font-weight: 600;
+            color: var(--christmas-gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .status-action {
+            font-size: 0.9rem;
+            color: var(--christmas-white);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .tagline {
+                font-size: 0.9rem;
+            }
+
+            header::before,
+            header::after {
+                font-size: 2rem;
+                left: 2%;
+                right: 2%;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            header {
+                padding: 2rem 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .control-panel {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .dish-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .dish-card {
+                padding: 1rem;
+            }
+
+            .dish-name {
+                font-size: 1.2rem;
+            }
+
+            .timeline-card {
+                padding: 1.5rem;
+            }
+
+            .timeline-time {
+                font-size: 1.5rem;
+            }
+
+            .timeline-action {
+                font-size: 1.1rem;
+            }
+
+            .timeline-details {
+                font-size: 0.9rem;
+            }
+
+            .countdown {
+                font-size: 2rem;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button {
+                padding: 0.875rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .music-player {
+                width: 60px;
+                height: 60px;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .music-player::before {
+                font-size: 1.5rem;
+            }
+
+            .info-box {
+                font-size: 0.95rem;
+                padding: 1rem;
+            }
+
+            /* Improve touch targets for mobile */
+            input, select {
+                font-size: 16px; /* Prevents zoom on iOS */
+                min-height: 44px; /* iOS touch target size */
+            }
+
+            .remove-dish {
+                padding: 0.625rem 1rem;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            header::before,
+            header::after {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .timeline-card::before {
+                font-size: 1.5rem;
+                top: 5px;
+                right: 5px;
+            }
+
+            .dish-card::before {
+                font-size: 1.2rem;
+                top: 5px;
+                right: 5px;
+            }
+
+            .countdown {
+                font-size: 1.75rem;
+            }
+
+            .music-player {
+                width: 50px;
+                height: 50px;
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .music-player::before {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* iOS specific fixes */
+        @supports (-webkit-touch-callout: none) {
+            input, select {
+                -webkit-appearance: none;
+                appearance: none;
+                border-radius: 8px;
+            }
+
+            .button {
+                -webkit-tap-highlight-color: rgba(255, 215, 0, 0.3);
+            }
+        }
+
+        /* Prevent horizontal scroll on mobile */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        /* Better scrolling on mobile */
+
+        /* Improve touch interactions */
+        button, .button, .remove-dish, .music-player {
+            -webkit-tap-highlight-color: rgba(255, 215, 0, 0.3);
+            touch-action: manipulation;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(196, 30, 58, 0.2));
+            border-left: 4px solid var(--christmas-gold);
+            border: 2px solid var(--christmas-gold);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .info-box strong {
+            color: var(--christmas-gold);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--christmas-red), var(--christmas-green));
+            border: 3px solid var(--christmas-gold);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 
+                0 5px 20px rgba(0,0,0,0.5),
+                0 0 30px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .music-player:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 
+                0 8px 25px rgba(0,0,0,0.6),
+                0 0 40px rgba(255, 215, 0, 0.6);
+        }
+
+        .music-player::before {
+            content: '🎵';
+            font-size: 2rem;
+            animation: musicNote 2s ease-in-out infinite;
+        }
+
+        @keyframes musicNote {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        .music-player.playing::before {
+            content: '🔊';
+        }
+
+        .music-player.muted::before {
+            content: '🔇';
+        }
+
+        /* New Features CSS */
+        .warning-box {
+            background: rgba(196, 30, 58, 0.15);
+            border: 2px solid var(--christmas-red);
+            color: #ffcccc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease-out;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .warning-icon {
+            font-size: 2rem;
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .checklist-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 2px solid var(--christmas-gold);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .checklist-item.checked {
+            opacity: 0.4;
+            background: rgba(0,0,0,0.2);
+            border-color: #555;
+            transform: scale(0.98);
+        }
+
+        .checklist-checkbox {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--christmas-gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .checklist-item.checked .checklist-checkbox::after {
+            content: '✓';
+            font-size: 1.5rem;
+            color: var(--christmas-gold);
+            font-weight: bold;
+        }
+
+        .checklist-time {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--christmas-gold);
+            min-width: 90px;
+            font-weight: 700;
+        }
+
+        .checklist-content {
+            flex-grow: 1;
+        }
+
+        .checklist-action {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .checklist-dish {
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Mission Control Extras */
+        .mission-control {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .mission-card {
+            background: linear-gradient(145deg, rgba(22, 91, 51, 0.4), rgba(15, 81, 50, 0.4));
+            border: 2px solid var(--christmas-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .mission-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--christmas-gold);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .thaw-highlight {
+            color: var(--christmas-gold);
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        .ingredient-list {
+            list-style: none;
+            margin-top: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .ingredient-item {
+            font-size: 0.9rem;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .ingredient-item::before {
+            content: '❄️';
+            margin-right: 8px;
+            font-size: 0.7rem;
+            color: var(--christmas-gold);
+        }
+
+        .active-menu-badge {
+            background: linear-gradient(135deg, var(--christmas-gold), #FDB931);
+            color: var(--pine);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 
+                0 2px 10px rgba(0,0,0,0.2),
+                0 0 10px rgba(255, 215, 0, 0.4);
+            border: 1px solid rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Demo Mode Styles */
+        .demo-highlight {
+            box-shadow: 0 0 0 4px var(--christmas-gold), 0 0 20px var(--christmas-gold) !important;
+            transform: scale(1.02);
+            z-index: 100;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--christmas-gold);
+            color: var(--christmas-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn:hover {
+            background: var(--christmas-gold);
+            color: var(--pine);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(22, 91, 51, 0.8);
+            border: 2px solid var(--christmas-gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: var(--pine);
+        }
+
+        .fullscreen-toggle {
+            position: fixed;
+            top: 20px;
+            right: 80px;
+            background: rgba(22, 91, 51, 0.8);
+            border: 2px solid var(--christmas-gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .fullscreen-toggle:hover {
+            transform: scale(1.1);
+            background: var(--pine);
+        }
+
+        .snow-toggle {
+            position: fixed;
+            top: 20px;
+            right: 140px;
+            background: rgba(22, 91, 51, 0.8);
+            border: 2px solid var(--christmas-gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .snow-toggle:hover {
+            transform: scale(1.1);
+            background: var(--pine);
+        }
+
+        .help-toggle {
+            position: fixed;
+            top: 20px;
+            right: 200px;
+            background: rgba(22, 91, 51, 0.8);
+            border: 2px solid var(--christmas-gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+        }
+
+        .help-toggle:hover {
+            transform: scale(1.1);
+            background: var(--pine);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, rgba(22, 91, 51, 0.95), rgba(15, 81, 50, 0.95));
+            border: 3px solid var(--christmas-gold);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+            color: var(--christmas-white);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--christmas-gold);
+            transition: transform 0.2s;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.2);
+            color: var(--christmas-red);
+        }
+
+        .help-section {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .help-section:last-child {
+            border-bottom: none;
+        }
+
+        .help-section h3 {
+            color: var(--christmas-gold);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Dark Mode (Midnight Theme) Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+        }
+        
+        body.dark-mode header {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(30, 30, 30, 0.8));
+            border-color: #555;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        body.dark-mode .control-panel,
+        body.dark-mode .mission-card,
+        body.dark-mode .timeline-card,
+        body.dark-mode .live-tracker,
+        body.dark-mode .info-box {
+            background: rgba(30, 30, 30, 0.95);
+            border-color: #444;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        body.dark-mode .dish-card,
+        body.dark-mode .checklist-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #444;
+        }
+
+        body.dark-mode input,
+        body.dark-mode select {
+            background: #2a2a2a;
+            border-color: #555;
+            color: #eee;
+        }
+
+        body.dark-mode .section-title,
+        body.dark-mode label,
+        body.dark-mode .dish-name,
+        body.dark-mode .timeline-time {
+            color: #d4af37; /* Muted gold */
+            text-shadow: none;
+        }
+        
+        body.dark-mode h1 {
+            text-shadow: none;
+            filter: brightness(0.9);
+        }
+
+        body.no-snow::before {
+            display: none;
+        }
+
+        .shopping-textarea {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--christmas-gold);
+            border-radius: 8px;
+            color: var(--christmas-white);
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            padding: 1rem;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Demo Sequence: ChristmasForge -->
+        <section id="demo-sequence" style="margin-bottom: 3rem;">
+            <div id="demo-logistics" class="demo-step" style="display: none; animation: fadeInDown 1s;">
+                <h2 style="color: var(--christmas-gold);">Logistics Highlight</h2>
+                <p>Welcome to ChristmasForge. Planning the perfect holiday dinner is no longer a guessing game; it’s a matter of thermodynamics.</p>
+            </div>
+            <div id="demo-dishes" class="demo-step" style="display: none;">
+                <h2 style="color: var(--christmas-red);">Dishes Added Automatically</h2>
+                <p>As we add our menu items—from a 12-pound turkey to roast potatoes—the system calculates specific cook-times and safety-critical thaw dates based on the five-pound-per-day rule.</p>
+            </div>
+            <div id="demo-shopping" class="demo-step" style="display: none;">
+                <h2 style="color: var(--christmas-green);">Shopping List Populates</h2>
+                <p>It automatically aggregates our shopping list, ensuring every herb and ingredient is accounted for before the big day.</p>
+            </div>
+            <div id="demo-forge" class="demo-step" style="display: none;">
+                <h2 style="color: var(--christmas-gold);">Activate Forge / Timeline</h2>
+                <p>By activating the Forge Sequence, we reverse-engineer the serving time. The system models heat flux and carry-over kinetics to sync every dish for the perfect peak-quality window.</p>
+            </div>
+            <div id="demo-tracker" class="demo-step" style="display: none;">
+                <h2 style="color: var(--christmas-red);">Live Tracker Highlighted</h2>
+                <p>With live orchestration and automated warnings for oven congestion, ChristmasForge ensures your dinner is served to perfection, every single time.</p>
+            </div>
+        </section>
+        <header>
+            <h1>ChristmasForge</h1>
+            <p class="subtitle">Holiday Dinner Orchestration System</p>
+            <p class="tagline">Synchronizing Exponential Decay Curves for Culinary Perfection</p>
+        </header>
+
+        <div class="control-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 class="section-title" style="margin-bottom: 0;">Dinner Configuration</h2>
+                <button type="button" class="demo-btn" onclick="runDemo()">▶ Run Demo</button>
+            </div>
+            
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="serveTime">Target Serve Time</label>
+                    <input type="time" id="serveTime" value="15:00" onchange="saveState()">
+                </div>
+                
+                <div class="input-field">
+                    <label for="ovenTemp">Oven Temperature (°F)</label>
+                    <input type="number" id="ovenTemp" value="325" min="200" max="500" onchange="saveState()">
+                </div>
+                
+                <div class="input-field">
+                    <label for="timezone">Your Timezone</label>
+                    <select id="timezone" onchange="saveState()">
+                        <option value="EST">Eastern (EST)</option>
+                        <option value="CST">Central (CST)</option>
+                        <option value="MST">Mountain (MST)</option>
+                        <option value="PST">Pacific (PST)</option>
+                        <option value="GMT">GMT</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dishes-section">
+                <h2 class="section-title">Your Menu</h2>
+                <div id="dishesContainer">
+                    <!-- Dishes will be added here -->
+                </div>
+                <button type="button" class="button add-dish-btn" onclick="addDish()">+ Add Dish</button>
+            </div>
+
+            <div class="dishes-section" style="border-top: 1px solid rgba(255,215,0,0.3); padding-top: 2rem;">
+                <h2 class="section-title">Prep & Logistics</h2>
+                <div id="prepTasksContainer"></div>
+                <button type="button" class="button add-dish-btn" onclick="addPrepTask()" style="background: linear-gradient(135deg, var(--tinsel-silver) 0%, #808080 100%);">+ Add Prep Task</button>
+            </div>
+
+            <div class="dishes-section" style="border-top: 1px solid rgba(255,215,0,0.3); padding-top: 2rem;">
+                <h2 class="section-title">Stovetop Dishes</h2>
+                <div id="stovetopTasksContainer"></div>
+                <button type="button" class="button add-dish-btn" onclick="addStovetopTask()" style="background: linear-gradient(135deg, #4682B4 0%, #2E5A78 100%);">+ Add Stovetop Item</button>
+            </div>
+
+            <button type="button" class="button" onclick="calculateTimeline()" style="margin-top: 2rem; width: 100%;">
+                Calculate Timeline
+            </button>
+        </div>
+
+        <div class="control-panel" id="menuManagementPanel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 class="section-title" style="margin-bottom: 0;">Menu Management</h2>
+                <span id="activeMenuBadge" class="active-menu-badge" style="display: none;"></span>
+            </div>
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="menuName">Menu Name</label>
+                    <input type="text" id="menuName" placeholder="e.g., Christmas Day 2025" oninput="saveState()">
+                </div>
+                <div class="input-field">
+                    <label for="savedMenus">Load a Saved Menu</label>
+                    <select id="savedMenus"></select>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                <button type="button" class="button" onclick="saveNamedMenu()" style="flex-grow: 1;">💾 Save Menu</button>
+                <button type="button" class="button add-dish-btn" onclick="loadNamedMenu()" style="flex-grow: 1;">📂 Load Menu</button>
+                <button type="button" class="button" onclick="shareMenu()" style="flex-grow: 1; background: var(--holly);">🔗 Share Menu</button>
+                <button type="button" class="button" onclick="resetToDefault()" style="flex-grow: 1; background: var(--christmas-gold); color: var(--pine);">↺ Reset Default</button>
+                <button type="button" class="button" onclick="clearMenu()" style="flex-grow: 1; background: var(--tinsel-silver); color: var(--pine);">✨ Clear Menu</button>
+                <button type="button" class="button remove-dish" onclick="deleteNamedMenu()" style="background: var(--berry); flex-grow: 1;">🗑️ Delete Menu</button>
+            </div>
+        </div>
+
+        <div class="mission-control">
+            <div class="mission-card">
+                <h3>❄️ Thaw-Clock Protocol</h3>
+                <div id="thawContent">Add a Turkey to your menu to calculate thaw times.</div>
+            </div>
+            <div class="mission-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 215, 0, 0.3); margin-bottom: 1rem; padding-bottom: 0.5rem;">
+                    <h3 style="margin: 0; border: none; padding: 0;">📝 Ingredient Aggregator</h3>
+                    <div style="display: flex; gap: 5px;">
+                        <button type="button" class="demo-btn" id="editListBtn" onclick="toggleEditShoppingList()">✏️ Edit</button>
+                        <button type="button" class="demo-btn" onclick="emailShoppingList()">📧 Email</button>
+                        <button type="button" class="demo-btn" onclick="printShoppingList()">🖨️ Print</button>
+                    </div>
+                </div>
+                <div id="shoppingListContent"></div>
+            </div>
+        </div>
+
+        <div id="timeline"></div>
+
+        <div class="live-tracker" id="liveTracker">
+            <h2 class="section-title">Live Orchestration</h2>
+            <div class="countdown" id="countdown">--:--:--</div>
+            <div class="checklist" id="checklistGrid"></div>
+        </div>
+
+        <div class="info-box">
+            <strong>🎄 The Forge Theory:</strong> Every dish in your Christmas dinner follows exponential decay mathematics. 
+            ChristmasForge models heat transfer, moisture loss, and quality decay for each component, then reverse-engineers 
+            the perfect timeline to synchronize all peaks within your target serving window. This isn't just a timer—it's 
+            applied thermodynamics and food science orchestration for the most wonderful meal of the year!
+        </div>
+    </div>
+
+    <!-- Christmas Music Player -->
+    <div class="music-player" id="musicPlayer" onclick="toggleMusic()"></div>
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+    <div class="fullscreen-toggle" id="fullscreenToggle" onclick="toggleFullscreen()">⛶</div>
+    <div class="snow-toggle" id="snowToggle" onclick="toggleSnow()">❄️</div>
+    <div class="help-toggle" onclick="openHelp()">?</div>
+    <audio id="christmasMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-christmastime.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="demoNarrative">
+        <source src="narative.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal-overlay" onclick="closeHelp(event)">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeHelp(event)">&times;</span>
+            <h2 class="section-title" style="margin-bottom: 1rem; border-left: none; padding-left: 0;">How to Use ChristmasForge</h2>
+            <div class="help-section">
+                <h3>1. Configure Logistics</h3>
+                <p>Set your target <strong>Serve Time</strong> and <strong>Oven Temperature</strong>. Adjust your timezone if needed.</p>
+            </div>
+            <div class="help-section">
+                <h3>2. Build Your Menu</h3>
+                <p>Use the <strong>+ Add Dish</strong> buttons to add oven roasts, stovetop sides, or prep tasks. Customize weights and durations.</p>
+            </div>
+            <div class="help-section">
+                <h3>3. Generate Plan</h3>
+                <p>Click <strong>Calculate Timeline</strong>. The app uses thermodynamics to reverse-engineer the perfect start times so everything finishes at peak quality.</p>
+            </div>
+            <div class="help-section">
+                <h3>4. Orchestrate</h3>
+                <p>Use the <strong>Live Tracker</strong> on the big day. You can also <strong>Print</strong> the schedule or <strong>Export</strong> it to your calendar.</p>
+            </div>
+            <div class="help-section">
+                <h3>5. Manage & Share</h3>
+                <p>Save different menus (e.g., "Eve" vs "Day"), share them via link, or generate a shopping list automatically.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dish templates with decay parameters
+        const dishTemplates = {
+            'Turkey': { cookTime: 180, restTime: 20, peakWindow: 10, tempTarget: 165, decayRate: 0.05, racks: 1.0, ingredients: ['Whole Turkey', 'Butter', 'Fresh Herbs', 'Garlic', 'Lemon', 'Onion'] },
+            'Roast Potatoes': { cookTime: 45, restTime: 0, peakWindow: 15, tempTarget: 425, decayRate: 0.15, racks: 0.5, ingredients: ['Potatoes', 'Duck Fat/Oil', 'Rosemary', 'Sea Salt'] },
+            'Brussels Sprouts': { cookTime: 20, restTime: 0, peakWindow: 5, tempTarget: 400, decayRate: 0.2, racks: 0.5, ingredients: ['Brussels Sprouts', 'Bacon', 'Chestnuts', 'Maple Syrup'] },
+            'Stuffing': { cookTime: 40, restTime: 5, peakWindow: 20, tempTarget: 350, decayRate: 0.08, racks: 0.5, ingredients: ['Breadcrumbs', 'Sausage Meat', 'Celery', 'Onion', 'Sage', 'Stock'] },
+            'Gravy': { cookTime: 15, restTime: 0, peakWindow: 10, tempTarget: 180, decayRate: 0.12, racks: 0.2, ingredients: ['Turkey Drippings', 'Flour', 'Stock', 'Red Wine'] },
+            'Green Bean Casserole': { cookTime: 30, restTime: 0, peakWindow: 15, tempTarget: 350, decayRate: 0.1, racks: 0.5, ingredients: ['Green Beans', 'Mushroom Soup', 'Fried Onions', 'Milk'] },
+            'Cranberry Sauce': { cookTime: 20, restTime: 60, peakWindow: 120, tempTarget: 212, decayRate: 0.03, racks: 0.2, ingredients: ['Cranberries', 'Sugar', 'Orange Juice', 'Cinnamon'] },
+            'Mashed Potatoes': { cookTime: 30, restTime: 5, peakWindow: 20, tempTarget: 200, decayRate: 0.08, racks: 0.5, ingredients: ['Potatoes', 'Butter', 'Heavy Cream', 'Milk'] },
+            'Dinner Rolls': { cookTime: 18, restTime: 0, peakWindow: 10, tempTarget: 375, decayRate: 0.15, racks: 0.5, ingredients: ['Flour', 'Yeast', 'Butter', 'Eggs'] },
+            'Sweet Potato Casserole': { cookTime: 35, restTime: 5, peakWindow: 15, tempTarget: 350, decayRate: 0.09, racks: 0.5, ingredients: ['Sweet Potatoes', 'Brown Sugar', 'Pecans', 'Marshmallows'] }
+        };
+
+        let dishes = [];
+        let dishCounter = 0;
+        let currentTimeline = [];
+        let prepTasks = [];
+        let prepCounter = 0;
+        let stovetopTasks = [];
+        let stovetopCounter = 0;
+        let isManualShoppingList = false;
+
+        function addDish() {
+            const dishId = dishCounter++;
+            const dish = {
+                id: dishId,
+                name: 'Turkey',
+                weight: 12,
+                startTemp: 40,
+                ...dishTemplates['Turkey']
+            };
+            dishes.push(dish);
+            renderDishes();
+            updateMissionControl();
+            saveState();
+        }
+
+        function removeDish(id) {
+            dishes = dishes.filter(d => d.id !== id);
+            renderDishes();
+            updateMissionControl();
+            saveState();
+        }
+
+        function renderDishes() {
+            const container = document.getElementById('dishesContainer');
+            container.innerHTML = dishes.map(dish => `
+                <div class="dish-card">
+                    <div class="dish-header">
+                        <span class="dish-name">${dish.name}</span>
+                        <button class="remove-dish" onclick="removeDish(${dish.id})">Remove</button>
+                    </div>
+                    <div class="dish-inputs">
+                        <div class="input-field">
+                            <label>Dish Type</label>
+                            <select onchange="updateDishType(${dish.id}, this.value)">
+                                ${Object.keys(dishTemplates).map(name => 
+                                    `<option value="${name}" ${dish.name === name ? 'selected' : ''}>${name}</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label>Weight/Size (lbs)</label>
+                            <input type="number" value="${dish.weight}" onchange="updateDish(${dish.id}, 'weight', this.value)" min="1" max="50">
+                        </div>
+                        <div class="input-field">
+                            <label>Starting Temp (°F)</label>
+                            <input type="number" value="${dish.startTemp}" onchange="updateDish(${dish.id}, 'startTemp', this.value)" min="32" max="70">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateDishType(id, type) {
+            const dish = dishes.find(d => d.id === id);
+            if (dish) {
+                dish.name = type;
+                Object.assign(dish, dishTemplates[type]);
+                renderDishes();
+                updateMissionControl();
+                saveState();
+            }
+        }
+
+        function updateDish(id, field, value) {
+            const dish = dishes.find(d => d.id === id);
+            if (dish) {
+                dish[field] = parseFloat(value);
+                if (field === 'weight' && dish.name === 'Turkey') {
+                    updateMissionControl();
+                }
+                saveState();
+            }
+        }
+
+        function addPrepTask() {
+            const id = prepCounter++;
+            prepTasks.push({
+                id,
+                name: 'Set Table',
+                duration: 15,
+                offset: 30
+            });
+            renderPrepTasks();
+            saveState();
+        }
+
+        function removePrepTask(id) {
+            prepTasks = prepTasks.filter(t => t.id !== id);
+            renderPrepTasks();
+            saveState();
+        }
+
+        function updatePrepTask(id, field, value) {
+            const task = prepTasks.find(t => t.id === id);
+            if (task) {
+                task[field] = field === 'name' ? value : parseFloat(value);
+                saveState();
+            }
+        }
+
+        function renderPrepTasks() {
+            const container = document.getElementById('prepTasksContainer');
+            if (!container) return;
+            container.innerHTML = prepTasks.map(task => `
+                <div class="dish-card" style="border-color: var(--tinsel-silver);">
+                    <div class="dish-header">
+                        <span class="dish-name" style="color: var(--tinsel-silver);">${task.name}</span>
+                        <button class="remove-dish" onclick="removePrepTask(${task.id})">Remove</button>
+                    </div>
+                    <div class="dish-inputs">
+                        <div class="input-field">
+                            <label>Task Name</label>
+                            <input type="text" value="${task.name}" onchange="updatePrepTask(${task.id}, 'name', this.value)">
+                        </div>
+                        <div class="input-field">
+                            <label>Duration (mins)</label>
+                            <input type="number" value="${task.duration}" onchange="updatePrepTask(${task.id}, 'duration', this.value)" min="1">
+                        </div>
+                        <div class="input-field">
+                            <label>Start Before Serve (mins)</label>
+                            <input type="number" value="${task.offset}" onchange="updatePrepTask(${task.id}, 'offset', this.value)" min="0">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addStovetopTask() {
+            const id = stovetopCounter++;
+            stovetopTasks.push({
+                id,
+                name: 'Make Gravy',
+                duration: 15,
+                offset: 15 // Start 15 mins before serving
+            });
+            renderStovetopTasks();
+            saveState();
+        }
+
+        function removeStovetopTask(id) {
+            stovetopTasks = stovetopTasks.filter(t => t.id !== id);
+            renderStovetopTasks();
+            saveState();
+        }
+
+        function updateStovetopTask(id, field, value) {
+            const task = stovetopTasks.find(t => t.id === id);
+            if (task) {
+                task[field] = field === 'name' ? value : parseFloat(value);
+                saveState();
+            }
+        }
+
+        function renderStovetopTasks() {
+            const container = document.getElementById('stovetopTasksContainer');
+            if (!container) return;
+            container.innerHTML = stovetopTasks.map(task => `
+                <div class="dish-card" style="border-color: #6495ED;">
+                    <div class="dish-header">
+                        <span class="dish-name" style="color: #6495ED;">${task.name}</span>
+                        <button class="remove-dish" onclick="removeStovetopTask(${task.id})">Remove</button>
+                    </div>
+                    <div class="dish-inputs">
+                        <div class="input-field"><label>Task Name</label><input type="text" value="${task.name}" onchange="updateStovetopTask(${task.id}, 'name', this.value)"></div>
+                        <div class="input-field"><label>Duration (mins)</label><input type="number" value="${task.duration}" onchange="updateStovetopTask(${task.id}, 'duration', this.value)" min="1"></div>
+                        <div class="input-field"><label>Start Before Serve (mins)</label><input type="number" value="${task.offset}" onchange="updateStovetopTask(${task.id}, 'offset', this.value)" min="0"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateMissionControl() {
+            // 1. Thaw Clock Logic
+            const turkey = dishes.find(d => d.name === 'Turkey');
+            const thawContainer = document.getElementById('thawContent');
+            
+            if (turkey) {
+                // Rule: 24 hours for every 5 lbs
+                const thawHours = (turkey.weight / 5) * 24;
+                const thawDays = (thawHours / 24).toFixed(1);
+                
+                // Calculate date assuming Christmas Day (Dec 25) of current year
+                const currentYear = new Date().getFullYear();
+                const christmasDate = new Date(currentYear, 11, 25, 9, 0, 0); // Dec 25th 9AM
+                const startThawDate = new Date(christmasDate.getTime() - (thawHours * 60 * 60 * 1000));
+                
+                const options = { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' };
+                const dateStr = startThawDate.toLocaleDateString('en-US', options);
+
+                thawContainer.innerHTML = `
+                    <div>For a <strong>${turkey.weight}lb</strong> turkey:</div>
+                    <div class="thaw-highlight">${thawDays} Days (${Math.round(thawHours)} Hours)</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">
+                        Move from freezer to fridge by:<br>
+                        <strong style="color: var(--christmas-gold); font-size: 1.1rem;">${dateStr}</strong>
+                    </div>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem; font-style: italic;">(Based on refrigerator method: 40°F)</div>
+                `;
+            } else {
+                thawContainer.innerHTML = 'Add a Turkey to your menu to calculate thaw times.';
+            }
+
+            // 2. Ingredient Aggregator
+            if (isManualShoppingList) return;
+
+            const shoppingListContainer = document.getElementById('shoppingListContent');
+            const ingredients = new Set();
+            
+            dishes.forEach(dish => {
+                if (dishTemplates[dish.name] && dishTemplates[dish.name].ingredients) {
+                    dishTemplates[dish.name].ingredients.forEach(ing => ingredients.add(ing));
+                }
+            });
+
+            if (ingredients.size > 0) {
+                shoppingListContainer.innerHTML = `<ul class="ingredient-list">
+                    ${Array.from(ingredients).sort().map(ing => `<li class="ingredient-item">${ing}</li>`).join('')}
+                </ul>`;
+            } else {
+                shoppingListContainer.innerHTML = 'Add dishes to generate your shopping list.';
+            }
+        }
+
+        function toggleEditShoppingList() {
+            const container = document.getElementById('shoppingListContent');
+            const btn = document.getElementById('editListBtn');
+            
+            if (!isManualShoppingList) {
+                // Switch to Manual
+                isManualShoppingList = true;
+                btn.textContent = '↺ Auto';
+                btn.style.background = 'var(--christmas-gold)';
+                btn.style.color = 'var(--pine)';
+                
+                // Get current items
+                const ingredients = getCurrentShoppingList();
+                container.innerHTML = `<textarea class="shopping-textarea" id="manualShoppingInput" placeholder="Enter ingredients, one per line...">${ingredients.join('\n')}</textarea>`;
+            } else {
+                // Switch to Auto
+                if (confirm("Discard manual changes and revert to auto-generated list?")) {
+                    isManualShoppingList = false;
+                    btn.textContent = '✏️ Edit';
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    updateMissionControl();
+                }
+            }
+        }
+
+        function getCurrentShoppingList() {
+            if (isManualShoppingList) {
+                const textarea = document.getElementById('manualShoppingInput');
+                return textarea ? textarea.value.split('\n').map(s => s.trim()).filter(s => s) : [];
+            } else {
+                const ingredients = new Set();
+                dishes.forEach(dish => {
+                    if (dishTemplates[dish.name] && dishTemplates[dish.name].ingredients) {
+                        dishTemplates[dish.name].ingredients.forEach(ing => ingredients.add(ing));
+                    }
+                });
+                return Array.from(ingredients).sort();
+            }
+        }
+
+        function emailShoppingList() {
+            const ingredients = getCurrentShoppingList();
+
+            if (ingredients.length === 0) {
+                alert('Add some dishes to generate a shopping list first!');
+                return;
+            }
+
+            const subject = encodeURIComponent("Christmas Dinner Shopping List");
+            const body = encodeURIComponent("Here is your shopping list from ChristmasForge:\n\n" + ingredients.map(ing => `- [ ] ${ing}`).join('\n') + "\n\nGenerated by ChristmasForge");
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        function printShoppingList() {
+            const ingredients = getCurrentShoppingList();
+
+            if (ingredients.length === 0) {
+                alert('Add some dishes to generate a shopping list first!');
+                return;
+            }
+
+            const printWindow = window.open('', '_blank');
+            const listHtml = ingredients.map(ing => 
+                `<li class="print-item"><span class="checkbox"></span>${ing}</li>`
+            ).join('');
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>ChristmasForge Shopping List</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Crimson+Text&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Crimson Text', serif; padding: 40px; max-width: 800px; margin: 0 auto; color: #333; }
+                        h1 { font-family: 'Playfair Display', serif; color: #C41E3A; border-bottom: 2px solid #165B33; padding-bottom: 10px; margin-bottom: 30px; }
+                        .print-list { list-style: none; padding: 0; columns: 2; }
+                        .print-item { padding: 8px 0; border-bottom: 1px dotted #ccc; break-inside: avoid; display: flex; align-items: center; font-size: 1.2rem; }
+                        .checkbox { display: inline-block; width: 16px; height: 16px; border: 1px solid #333; margin-right: 12px; }
+                        .footer { margin-top: 40px; font-style: italic; font-size: 0.9rem; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>🎄 Christmas Dinner Shopping List</h1>
+                    <ul class="print-list">${listHtml}</ul>
+                    <div class="footer">Generated by ChristmasForge on ${new Date().toLocaleDateString()}</div>
+                    <script>window.onload = () => { window.print(); setTimeout(() => window.close(), 500); };${'</' + 'script>'}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        function exportCalendar() {
+            if (!currentTimeline || currentTimeline.length === 0) {
+                alert('Calculate the timeline first!');
+                return;
+            }
+
+            let icsContent = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//ChristmasForge//NONSGML v1.0//EN\nCALSCALE:GREGORIAN\nMETHOD:PUBLISH\n";
+
+            const formatDate = (date) => {
+                return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            };
+
+            currentTimeline.forEach((item, index) => {
+                const start = formatDate(item.startTime);
+                const end = formatDate(item.removeTime);
+                const action = item.isPrep ? 'Prep' : (item.isStovetop ? 'Stovetop' : 'Oven');
+                
+                icsContent += "BEGIN:VEVENT\n";
+                icsContent += `UID:christmas-forge-${Date.now()}-${index}@christmasforge.local\n`;
+                icsContent += `DTSTAMP:${formatDate(new Date())}\n`;
+                icsContent += `DTSTART:${start}\n`;
+                icsContent += `DTEND:${end}\n`;
+                icsContent += `SUMMARY:${action}: ${item.dish}\n`;
+                icsContent += `DESCRIPTION:ChristmasForge Instruction: ${item.dish}. Duration: ${Math.round(item.cookMinutes)}m.\n`;
+                icsContent += "END:VEVENT\n";
+            });
+
+            // Add Serve Event
+            const serveTime = currentTimeline[0].serveTime;
+            const serveStart = formatDate(serveTime);
+            const serveEnd = formatDate(new Date(serveTime.getTime() + 60 * 60 * 1000)); // 1 hour duration
+
+            icsContent += "BEGIN:VEVENT\n";
+            icsContent += `UID:christmas-forge-serve-${Date.now()}@christmasforge.local\n`;
+            icsContent += `DTSTAMP:${formatDate(new Date())}\n`;
+            icsContent += `DTSTART:${serveStart}\n`;
+            icsContent += `DTEND:${serveEnd}\n`;
+            icsContent += `SUMMARY:🍽️ SERVE DINNER\n`;
+            icsContent += `DESCRIPTION:Time to eat! Generated by ChristmasForge.\n`;
+            icsContent += "END:VEVENT\n";
+
+            icsContent += "END:VCALENDAR";
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.setAttribute('download', 'christmas-dinner.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert("Calendar file (.ics) downloaded! Import this file into Google Calendar (Settings > Import & Export) or open it directly on your device.");
+        }
+
+        function printTimeline() {
+            if (!currentTimeline || currentTimeline.length === 0) {
+                alert('Calculate the timeline first!');
+                return;
+            }
+
+            const printWindow = window.open('', '_blank');
+            const rows = currentTimeline.map(item => {
+                const startStr = new Date(item.startTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                const removeStr = new Date(item.removeTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                return `
+                    <tr class="row">
+                        <td class="time">${startStr}</td>
+                        <td class="action"><strong>START: ${item.dish}</strong></td>
+                        <td class="details">
+                            Cook ${Math.round(item.cookMinutes)}m 
+                            ${item.restMinutes > 0 ? `+ Rest ${item.restMinutes}m` : ''} 
+                            (Remove at ${removeStr})
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const serveTime = currentTimeline[0].serveTime;
+            const serveStr = new Date(serveTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            
+            const serveRow = `
+                <tr class="row serve-row">
+                    <td class="time">${serveStr}</td>
+                    <td class="action"><strong>🍽️ SERVE DINNER</strong></td>
+                    <td class="details">Everything should be ready!</td>
+                </tr>
+            `;
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>ChristmasForge Schedule</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Crimson+Text&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Crimson Text', serif; padding: 40px; max-width: 800px; margin: 0 auto; color: #333; }
+                        h1 { font-family: 'Playfair Display', serif; color: #C41E3A; border-bottom: 2px solid #165B33; padding-bottom: 10px; margin-bottom: 30px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th { text-align: left; border-bottom: 2px solid #333; padding: 10px; }
+                        td { padding: 12px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+                        .time { font-weight: bold; color: #165B33; width: 100px; font-size: 1.1rem; }
+                        .action { font-size: 1.1rem; }
+                        .details { color: #666; font-style: italic; }
+                        .serve-row { background-color: #f9f9f9; border-top: 2px solid #C41E3A; }
+                        .serve-row .time { color: #C41E3A; font-size: 1.3rem; }
+                        .serve-row .action { color: #C41E3A; font-size: 1.3rem; }
+                        .footer { margin-top: 40px; font-style: italic; font-size: 0.9rem; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>🎄 Christmas Dinner Schedule</h1>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows}
+                            ${serveRow}
+                        </tbody>
+                    </table>
+                    <div class="footer">Generated by ChristmasForge on ${new Date().toLocaleDateString()}</div>
+                    <script>window.onload = () => { window.print(); setTimeout(() => window.close(), 500); };${'</' + 'script>'}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        function populateSavedMenusDropdown() {
+            const savedMenus = JSON.parse(localStorage.getItem('christmasForgeMenus')) || {};
+            const menuNames = Object.keys(savedMenus);
+            const select = document.getElementById('savedMenus');
+            
+            select.innerHTML = menuNames.length > 0 
+                ? menuNames.map(name => `<option value="${name}">${name}</option>`).join('')
+                : '<option disabled selected>No saved menus found</option>';
+        }
+
+        function saveNamedMenu() {
+            const menuName = document.getElementById('menuName').value.trim();
+            if (!menuName) {
+                alert('Please enter a name for your menu before saving.');
+                return;
+            }
+
+            const state = {
+                dishes,
+                stovetopTasks,
+                prepTasks,
+                serveTime: document.getElementById('serveTime').value,
+                ovenTemp: document.getElementById('ovenTemp').value,
+                timezone: document.getElementById('timezone').value,
+                menuName: menuName
+            };
+
+            const savedMenus = JSON.parse(localStorage.getItem('christmasForgeMenus')) || {};
+            
+            if (savedMenus[menuName] && !confirm(`A menu named "${menuName}" already exists. Overwrite it?`)) {
+                return;
+            }
+
+            savedMenus[menuName] = state;
+            localStorage.setItem('christmasForgeMenus', JSON.stringify(savedMenus));
+
+            alert(`Menu "${menuName}" saved successfully!`);
+            populateSavedMenusDropdown();
+            document.getElementById('savedMenus').value = menuName;
+            updateActiveMenuBadge(menuName);
+        }
+
+        function loadNamedMenu() {
+            const select = document.getElementById('savedMenus');
+            const menuName = select.value;
+
+            if (!menuName || select.options[select.selectedIndex].disabled) {
+                alert('Please select a menu to load.');
+                return;
+            }
+
+            if (!confirm(`Load the "${menuName}" menu? This will overwrite your current unsaved changes.`)) return;
+
+            const savedMenus = JSON.parse(localStorage.getItem('christmasForgeMenus')) || {};
+            const state = savedMenus[menuName];
+
+            if (state) {
+                applyState(state);
+                saveState(); // Autosave the newly loaded state as the current state
+                alert(`Menu "${menuName}" loaded.`);
+            }
+        }
+
+        function deleteNamedMenu() {
+            const select = document.getElementById('savedMenus');
+            const menuName = select.value;
+
+            if (!menuName || select.options[select.selectedIndex].disabled) {
+                alert('Please select a menu to delete.');
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to delete the "${menuName}" menu? This cannot be undone.`)) return;
+
+            const savedMenus = JSON.parse(localStorage.getItem('christmasForgeMenus')) || {};
+            delete savedMenus[menuName];
+            localStorage.setItem('christmasForgeMenus', JSON.stringify(savedMenus));
+
+            alert(`Menu "${menuName}" deleted.`);
+            populateSavedMenusDropdown();
+        }
+
+        function resetToDefault() {
+            if (!confirm("Reset to the default Christmas menu? This will overwrite your current configuration.")) return;
+
+            // Clear existing
+            dishes = [];
+            dishCounter = 0;
+            prepTasks = [];
+            prepCounter = 0;
+            stovetopTasks = [];
+            stovetopCounter = 0;
+            isManualShoppingList = false;
+            const editBtn = document.getElementById('editListBtn');
+            if(editBtn) {
+                editBtn.textContent = '✏️ Edit';
+                editBtn.style.background = '';
+                editBtn.style.color = '';
+            }
+
+            // Add Default Dishes
+            const defaultDishes = [
+                { name: 'Turkey', weight: 12 },
+                { name: 'Roast Potatoes', weight: 5 },
+                { name: 'Brussels Sprouts', weight: 2 },
+                { name: 'Stuffing', weight: 2 }
+            ];
+
+            defaultDishes.forEach(d => {
+                const id = dishCounter++;
+                dishes.push({
+                    id: id,
+                    name: d.name,
+                    weight: d.weight,
+                    startTemp: 40,
+                    ...dishTemplates[d.name]
+                });
+            });
+
+            // Add Default Stovetop
+            stovetopTasks.push({
+                id: stovetopCounter++,
+                name: 'Turkey Gravy',
+                duration: 15,
+                offset: 10
+            });
+
+            // Reset UI
+            document.getElementById('menuName').value = '';
+            document.getElementById('serveTime').value = '15:00';
+            
+            renderDishes();
+            renderStovetopTasks();
+            renderPrepTasks();
+            updateMissionControl();
+            document.getElementById('timeline').innerHTML = '';
+            document.getElementById('liveTracker').classList.remove('active');
+            
+            updateActiveMenuBadge('');
+            saveState();
+            alert("Menu reset to default Turkey dinner!");
+        }
+
+        function clearMenu() {
+            if (!confirm("Are you sure you want to clear the current menu and start fresh? This will erase your current unsaved work.")) {
+                return;
+            }
+
+            // Reset state variables
+            dishes = [];
+            dishCounter = 0;
+            prepTasks = [];
+            prepCounter = 0;
+            stovetopTasks = [];
+            stovetopCounter = 0;
+            isManualShoppingList = false;
+            const editBtn = document.getElementById('editListBtn');
+            if(editBtn) {
+                editBtn.textContent = '✏️ Edit';
+                editBtn.style.background = '';
+                editBtn.style.color = '';
+            }
+            
+            // Reset UI elements
+            document.getElementById('menuName').value = '';
+            updateActiveMenuBadge('');
+            renderDishes(); // This will show an empty dish list
+            updateMissionControl(); // This will clear thaw clock and ingredients
+            document.getElementById('timeline').innerHTML = '';
+            renderStovetopTasks();
+            renderPrepTasks();
+            document.getElementById('liveTracker').classList.remove('active');
+
+            // Persist the cleared state as the current session
+            saveState();
+            alert('Menu cleared. Ready to start a new plan!');
+        }
+
+        function updateActiveMenuBadge(name) {
+            const badge = document.getElementById('activeMenuBadge');
+            if (name && name.trim() !== '') {
+                badge.textContent = `📂 ${name}`;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function shareMenu() {
+            const state = {
+                dishes,
+                stovetopTasks,
+                prepTasks,
+                serveTime: document.getElementById('serveTime').value,
+                ovenTemp: document.getElementById('ovenTemp').value,
+                timezone: document.getElementById('timezone').value,
+                menuName: document.getElementById('menuName').value
+            };
+
+            const jsonState = JSON.stringify(state);
+            const base64State = btoa(jsonState);
+            
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?menu=${base64State}`;
+
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert('Shareable link copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy link: ', err);
+                prompt('Could not copy automatically. Please copy this link:', shareUrl);
+            });
+        }
+
+        function calculateTimeline() {
+            if (dishes.length === 0 && prepTasks.length === 0 && stovetopTasks.length === 0) {
+                alert('Please add at least one dish, prep, or stovetop task to your menu!');
+                return;
+            }
+
+            const serveTime = document.getElementById('serveTime').value;
+            const ovenTemp = parseFloat(document.getElementById('ovenTemp').value);
+            
+            // Parse serve time
+            const [hours, minutes] = serveTime.split(':').map(Number);
+            const serveDate = new Date();
+            serveDate.setHours(hours, minutes, 0, 0);
+
+            // Calculate each dish's timeline
+            const timeline = dishes.map(dish => {
+                // Adjust cook time based on weight (simplified model)
+                const weightFactor = dish.name === 'Turkey' ? dish.weight / 12 : 1;
+                const adjustedCookTime = dish.cookTime * weightFactor;
+                
+                // Calculate temperature differential impact
+                const tempDiff = dish.startTemp - 40; // Reference: fridge temp
+                const tempAdjustment = tempDiff * 0.1; // 10% reduction per 10°F above fridge
+                const finalCookTime = adjustedCookTime * (1 - tempAdjustment / 100);
+
+                // Calculate when dish should START cooking
+                const totalTimeNeeded = finalCookTime + dish.restTime;
+                const startTime = new Date(serveDate.getTime() - totalTimeNeeded * 60000);
+                
+                // Calculate peak quality time
+                const peakTime = new Date(serveDate.getTime() - dish.restTime * 60000);
+                
+                // Calculate when to remove from heat
+                const removeTime = new Date(startTime.getTime() + finalCookTime * 60000);
+
+                return {
+                    dish: dish.name,
+                    startTime,
+                    removeTime,
+                    peakTime,
+                    serveTime: serveDate,
+                    cookMinutes: Math.round(finalCookTime),
+                    restMinutes: dish.restTime,
+                    peakWindow: dish.peakWindow,
+                    decayRate: dish.decayRate,
+                    weight: dish.weight,
+                    racks: dish.racks || 0.5
+                };
+            });
+
+            // Add Prep Tasks to Timeline
+            prepTasks.forEach(task => {
+                const startTime = new Date(serveDate.getTime() - task.offset * 60000);
+                const removeTime = new Date(startTime.getTime() + task.duration * 60000);
+                
+                timeline.push({
+                    dish: task.name,
+                    startTime,
+                    removeTime,
+                    peakTime: removeTime,
+                    serveTime: serveDate,
+                    cookMinutes: task.duration,
+                    restMinutes: 0,
+                    peakWindow: 0,
+                    decayRate: 0,
+                    weight: 0,
+                    racks: 0,
+                    isPrep: true
+                });
+            });
+
+            // Add Stovetop Tasks to Timeline
+            stovetopTasks.forEach(task => {
+                const startTime = new Date(serveDate.getTime() - task.offset * 60000);
+                const removeTime = new Date(startTime.getTime() + task.duration * 60000);
+                
+                timeline.push({
+                    dish: task.name,
+                    startTime,
+                    removeTime,
+                    peakTime: removeTime,
+                    serveTime: serveDate,
+                    cookMinutes: task.duration,
+                    restMinutes: 0,
+                    peakWindow: 0,
+                    decayRate: 0,
+                    weight: 0,
+                    racks: 0,
+                    isStovetop: true
+                });
+            });
+
+            // --- Carry-over Thermodynamics (Complexity Buffer) ---
+            // Calculate oven events to adjust for heat loss
+            timeline.forEach(item => {
+                let interruptions = 0;
+                const myStart = item.startTime.getTime();
+                const myEnd = item.removeTime.getTime();
+                
+                timeline.forEach(other => {
+                    if (other === item) return;
+                    const otherStart = other.startTime.getTime();
+                    const otherEnd = other.removeTime.getTime();
+                    
+                    // If another dish starts or ends during this dish's cook time
+                    if (otherStart > myStart && otherStart < myEnd) interruptions++;
+                    if (otherEnd > myStart && otherEnd < myEnd) interruptions++;
+                });
+                
+                if (interruptions > 0) {
+                    const buffer = interruptions * 2; // 2 minutes per interruption
+                    item.cookMinutes += buffer;
+                    item.startTime = new Date(item.removeTime.getTime() - item.cookMinutes * 60000);
+                    item.complexityBuffer = buffer;
+                }
+            });
+
+            // Sort by start time
+            timeline.sort((a, b) => a.startTime - b.startTime);
+            currentTimeline = timeline;
+
+            // --- Oven Capacity Logic ---
+            const warnings = [];
+            const timePoints = [];
+            timeline.forEach(t => {
+                timePoints.push({ time: t.startTime, type: 'start', racks: t.racks });
+                timePoints.push({ time: t.removeTime, type: 'end', racks: t.racks });
+            });
+            timePoints.sort((a, b) => a.time - b.time);
+            
+            let currentRacks = 0;
+            const MAX_RACKS = 2.0;
+            
+            timePoints.forEach(p => {
+                if (p.type === 'start') currentRacks += p.racks;
+                else currentRacks -= p.racks;
+                currentRacks = Math.round(currentRacks * 10) / 10;
+                
+                if (currentRacks > MAX_RACKS) {
+                    const timeStr = p.time.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    if (!warnings.some(w => w.time === timeStr)) {
+                        warnings.push({ time: timeStr, usage: currentRacks });
+                    }
+                }
+            });
+
+            renderTimeline(timeline, warnings);
+            startLiveTracking(timeline, serveDate);
+            saveState();
+        }
+
+        function renderTimeline(timeline, warnings) {
+            const container = document.getElementById('timeline');
+            
+            let warningHtml = '';
+            if (warnings && warnings.length > 0) {
+                warningHtml = `
+                    <div class="warning-box">
+                        <div class="warning-icon">⚠️</div>
+                        <div>
+                            <strong>Oven Capacity Warning!</strong><br>
+                            ${warnings.map(w => `At ${w.time}, you need ${w.usage} racks (Max: 2.0).`).join('<br>')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const html = `
+                <div class="control-panel">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 class="section-title" style="margin-bottom: 0;">Your Orchestration Timeline</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="demo-btn" onclick="exportCalendar()">📅 Export to Calendar</button>
+                            <button class="demo-btn" onclick="printTimeline()">🖨️ Print Schedule</button>
+                        </div>
+                    </div>
+                    ${warningHtml}
+                    ${timeline.map((item, index) => {
+                        const startStr = item.startTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                        const removeStr = item.removeTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                        const isPrep = item.isPrep;
+                        const isStovetop = item.isStovetop;
+                        const cardStyle = isPrep ? 'border-color: var(--tinsel-silver);' : (isStovetop ? 'border-color: #6495ED;' : '');
+                        const actionLabel = isPrep ? 'PREP' : (isStovetop ? 'STOVETOP' : 'OVEN');
+                        
+                        return `
+                            <div class="timeline-card" style="animation-delay: ${index * 0.1}s; ${cardStyle}">
+                                <div class="timeline-time">${startStr}</div>
+                                <div class="timeline-action">${actionLabel}: ${item.dish}</div>
+                                <div class="timeline-details">
+                                    ${
+                                        isPrep
+                                            ? `Duration: ${Math.round(item.cookMinutes)}m • Finish by ${removeStr}`
+                                            : isStovetop
+                                                ? `Duration: ${Math.round(item.cookMinutes)}m • Finish by ${removeStr}`
+                                                : `Cook for ${Math.round(item.cookMinutes)} minutes${item.weight ? ` (${item.weight} lbs)` : ''}${item.complexityBuffer ? ` (+${item.complexityBuffer}m buffer)` : ''}${item.restMinutes > 0 ? ` • Rest ${item.restMinutes} min` : ''} • Remove at ${removeStr}`
+                                    }
+                                </div>
+                                ${
+                                    isPrep
+                                        ? ''
+                                        : (
+                                            isStovetop
+                                                ? ''
+                                                : `<div class="quality-indicator">
+                                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                                        <span style="font-size: 0.9rem; opacity: 0.8;">Peak Quality Window</span>
+                                                        <span style="font-size: 0.9rem; color: var(--gold);">${item.peakWindow} minutes</span>
+                                                    </div>
+                                                    <div class="quality-bar">
+                                                        <div class="quality-fill" style="width: ${Math.max(20, 100 - item.decayRate * 500)}%;"></div>
+                                                    </div>
+                                                </div>`
+                                        )
+                                }
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            container.innerHTML = html;
+            
+            // Smooth scroll for mobile
+            if (window.innerWidth <= 768) {
+                setTimeout(() => {
+                    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            } else {
+                container.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function startLiveTracking(timeline, serveTime) {
+            const tracker = document.getElementById('liveTracker');
+            const countdown = document.getElementById('countdown');
+            const checklistGrid = document.getElementById('checklistGrid');
+            
+            tracker.classList.add('active');
+            
+            // Generate Checklist Items
+            const checklistItems = [];
+            timeline.forEach(item => {
+                checklistItems.push({
+                    time: item.startTime,
+                    action: item.isPrep ? 'Start Prep' : (item.isStovetop ? 'Start Stovetop' : 'Start Cooking'),
+                    dish: item.dish,
+                    id: item.id + '_start'
+                });
+                checklistItems.push({
+                    time: item.removeTime,
+                    action: item.isPrep ? 'Finish Prep' : (item.isStovetop ? 'Finish Stovetop' : 'Remove from Oven'),
+                    dish: item.dish,
+                    id: item.id + '_remove'
+                });
+            });
+            checklistItems.push({ time: serveTime, action: 'SERVE DINNER', dish: 'All Dishes', id: 'serve' });
+            checklistItems.sort((a, b) => a.time - b.time);
+
+            // Render Checklist
+            checklistGrid.innerHTML = checklistItems.map(item => `
+                <div class="checklist-item" onclick="this.classList.toggle('checked')">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-time">${item.time.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                    <div class="checklist-content">
+                        <div class="checklist-action">${item.action}</div>
+                        <div class="checklist-dish">${item.dish}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            function updateStatus() {
+                const now = new Date();
+                const timeToServe = serveTime - now;
+                
+                // Update countdown
+                if (timeToServe > 0) {
+                    const hours = Math.floor(timeToServe / 3600000);
+                    const minutes = Math.floor((timeToServe % 3600000) / 60000);
+                    const seconds = Math.floor((timeToServe % 60000) / 1000);
+                    countdown.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                } else {
+                    countdown.textContent = 'SERVE NOW!';
+                    countdown.style.color = 'var(--christmas-red)';
+                }
+            }
+            
+            updateStatus();
+            setInterval(updateStatus, 1000);
+        }
+
+        function calculateQuality(timeToServe, peakWindow, decayRate) {
+            const minutesToServe = timeToServe / 60000;
+            
+            if (minutesToServe > 0 && minutesToServe < peakWindow) {
+                return 100;
+            }
+            
+            // Exponential decay after peak window
+            const timeAfterPeak = Math.max(0, -minutesToServe);
+            const quality = 100 * Math.exp(-decayRate * timeAfterPeak);
+            return Math.max(0, quality);
+        }
+
+        function applyState(state) {
+            document.getElementById('serveTime').value = state.serveTime || '15:00';
+            document.getElementById('ovenTemp').value = state.ovenTemp || '325';
+            document.getElementById('timezone').value = state.timezone || 'EST';
+            document.getElementById('menuName').value = state.menuName || '';
+            updateActiveMenuBadge(state.menuName);
+
+            dishes = state.dishes || [];
+            prepTasks = state.prepTasks || [];
+            stovetopTasks = state.stovetopTasks || [];
+            prepCounter = prepTasks.length > 0 ? Math.max(...prepTasks.map(t => t.id)) + 1 : 0;
+            stovetopCounter = stovetopTasks.length > 0 ? Math.max(...stovetopTasks.map(t => t.id)) + 1 : 0;
+            
+            // Ensure racks property exists for migrated data
+            dishes.forEach(d => {
+                if (d.racks === undefined && dishTemplates[d.name]) {
+                    d.racks = dishTemplates[d.name].racks;
+                }
+            });
+            dishCounter = dishes.length > 0 ? Math.max(...dishes.map(d => d.id)) + 1 : 0;
+            
+            renderDishes();
+            renderStovetopTasks();
+            renderPrepTasks();
+            updateMissionControl();
+
+            // Clear timeline and tracker as they are not part of the saved state
+            document.getElementById('timeline').innerHTML = '';
+            document.getElementById('liveTracker').classList.remove('active');
+        }
+
+        // Persistence
+        function saveState() {
+            const state = {
+                dishes,
+                stovetopTasks,
+                prepTasks,
+                serveTime: document.getElementById('serveTime').value,
+                ovenTemp: document.getElementById('ovenTemp').value,
+                timezone: document.getElementById('timezone').value,
+                menuName: document.getElementById('menuName').value
+            };
+            localStorage.setItem('christmasForgeState', JSON.stringify(state));
+        }
+
+        function loadState() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const menuData = urlParams.get('menu');
+
+            let loadedFromUrl = false;
+            if (menuData) {
+                try {
+                    // Base64 decode, then parse JSON
+                    const jsonState = atob(menuData);
+                    const state = JSON.parse(jsonState);
+                    applyState(state);
+                    
+                    // Clean the URL to avoid re-loading from it on refresh
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    
+                    alert('Menu loaded from shared link!');
+                    loadedFromUrl = true;
+                } catch (e) {
+                    console.error('Failed to load menu from URL:', e);
+                    alert('Could not load the shared menu. It may be invalid. Loading your last saved session instead.');
+                }
+            }
+
+            if (!loadedFromUrl) {
+                const saved = localStorage.getItem('christmasForgeState');
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    applyState(state);
+                } else {
+                    addDish(); // Default if no save
+                }
+            }
+            populateSavedMenusDropdown();
+        }
+
+        // Initialize
+        loadState();
+
+        // Music player functionality
+        let musicPlaying = false;
+        const music = document.getElementById('christmasMusic');
+        const musicPlayer = document.getElementById('musicPlayer');
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                music.pause();
+                musicPlayer.classList.remove('playing');
+                musicPlayer.classList.add('muted');
+                musicPlaying = false;
+            } else {
+                music.play().catch(err => {
+                    console.log('Music autoplay prevented:', err);
+                    // Fallback for mobile browsers that block autoplay
+                    alert('Tap again to play Christmas music! 🎵');
+                });
+                musicPlayer.classList.remove('muted');
+                musicPlayer.classList.add('playing');
+                musicPlaying = true;
+            }
+        }
+
+        // Improve mobile touch handling
+        musicPlayer.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            toggleMusic();
+        });
+
+        // Auto-start music on first user interaction (works better on mobile)
+        let firstInteraction = true;
+        const startMusic = () => {
+            if (firstInteraction && !musicPlaying) {
+                firstInteraction = false;
+                setTimeout(() => {
+                    music.play().catch(() => {
+                        console.log('User interaction required for music');
+                    });
+                    if (!music.paused) {
+                        musicPlayer.classList.add('playing');
+                        musicPlaying = true;
+                    }
+                }, 500);
+            }
+        };
+        
+        document.addEventListener('click', startMusic, { once: true });
+        document.addEventListener('touchstart', startMusic, { once: true });
+
+        // --- Theme Toggle Logic ---
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('christmasForgeTheme', isDark ? 'dark' : 'light');
+            document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Initialize Theme
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('christmasForgeTheme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        // --- Fullscreen Logic ---
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('fullscreenToggle');
+            btn.textContent = document.fullscreenElement ? '✕' : '⛶';
+        });
+
+        // --- Snow Toggle Logic ---
+        function toggleSnow() {
+            document.body.classList.toggle('no-snow');
+            const isNoSnow = document.body.classList.contains('no-snow');
+            localStorage.setItem('christmasForgeSnow', isNoSnow ? 'off' : 'on');
+            document.getElementById('snowToggle').style.opacity = isNoSnow ? '0.5' : '1';
+        }
+
+        // Initialize Snow
+        (function initSnow() {
+            const savedSnow = localStorage.getItem('christmasForgeSnow');
+            if (savedSnow === 'off') {
+                document.body.classList.add('no-snow');
+                document.getElementById('snowToggle').style.opacity = '0.5';
+            }
+        })();
+
+        // --- Help Modal Logic ---
+        function openHelp() {
+            document.getElementById('helpModal').style.display = 'flex';
+        }
+
+        function closeHelp(e) {
+            if (e.target.id === 'helpModal' || e.target.classList.contains('close-modal')) {
+                document.getElementById('helpModal').style.display = 'none';
+            }
+        }
+
+        // --- Automated Choreographer (Demo Mode) ---
+        const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // Demo sequence steps
+        const demoSteps = [
+            'demo-logistics',
+            'demo-dishes',
+            'demo-shopping',
+            'demo-forge',
+            'demo-tracker'
+        ];
+
+        function showDemoStep(idx) {
+            demoSteps.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = (i === idx) ? 'block' : 'none';
+            });
+        }
+
+        function hideAllDemoSteps() {
+             demoSteps.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+
+        async function runDemo() {
+            if(!confirm("Start automated demo? This will clear your current menu.")) return;
+
+            // Play narrative audio
+            const narrative = document.getElementById('demoNarrative');
+            if (narrative) {
+                narrative.play().catch(e => console.log("Narrative play failed:", e));
+            }
+
+            // Reset state
+            dishes = [];
+            renderDishes();
+            updateMissionControl();
+            document.getElementById('timeline').innerHTML = '';
+            document.getElementById('liveTracker').classList.remove('active');
+            
+            // Helper to highlight elements
+            const highlight = async (el, duration = 800) => {
+                if (!el) return;
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('demo-highlight');
+                await wait(duration);
+                el.classList.remove('demo-highlight');
+            };
+
+            // 1. Logistics Highlight
+            showDemoStep(0);
+            await highlight(document.querySelector('.input-group'), 2000);
+
+            // 2. Dishes Added Automatically
+            showDemoStep(1);
+            const addBtn = document.querySelector('.add-dish-btn');
+            await highlight(addBtn, 500);
+            
+            // Auto-populate menu
+            const demoDishes = [
+                { name: 'Turkey', weight: 12, startTemp: 40 },
+                { name: 'Roast Potatoes', weight: 4, startTemp: 40 },
+                { name: 'Stuffing', weight: 2, startTemp: 40 }
+            ];
+            
+            for (const d of demoDishes) {
+                addDish();
+                const newDish = dishes[dishes.length - 1];
+                updateDishType(newDish.id, d.name);
+                updateDish(newDish.id, 'weight', d.weight);
+                updateDish(newDish.id, 'startTemp', d.startTemp);
+                await wait(400); 
+            }
+            await highlight(document.getElementById('dishesContainer'), 1500);
+
+            // 3. Shopping List Populates
+            showDemoStep(2);
+            await highlight(document.getElementById('shoppingListContent').parentElement, 2000);
+
+            // 4. Activate Forge / Timeline
+            showDemoStep(3);
+            document.getElementById('serveTime').value = '15:00';
+            document.getElementById('ovenTemp').value = '325';
+            
+            const calcBtn = document.querySelector('button[onclick="calculateTimeline()"]');
+            await highlight(calcBtn, 800);
+            calculateTimeline();
+
+            // 5. Live Tracker Highlighted
+            await wait(1000);
+            await highlight(document.getElementById('timeline'), 3000);
+            
+            showDemoStep(4);
+            await highlight(document.getElementById('liveTracker'), 3000);
+            
+            // End
+            await wait(3000);
+            hideAllDemoSteps();
+        }
+    </script>
+</body>
+</html>
