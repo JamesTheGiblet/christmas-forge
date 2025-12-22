@@ -193,6 +193,15 @@
             text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
         }
 
+        .christmas-countdown {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--christmas-gold);
+            margin-top: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
         .control-panel {
             background: linear-gradient(145deg, rgba(196, 30, 58, 0.2), rgba(22, 91, 51, 0.2));
             -webkit-backdrop-filter: blur(10px);
@@ -1304,6 +1313,87 @@
             padding: 1rem;
             resize: vertical;
         }
+
+        .graph-container {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border: 3px solid var(--christmas-gold);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            animation: fadeIn 1s ease-out 0.7s both;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            display: none;
+        }
+
+        .santa-toggle {
+            position: fixed;
+            top: 20px;
+            right: 260px;
+            background: rgba(22, 91, 51, 0.8);
+            border: 2px solid var(--christmas-gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .santa-toggle:hover {
+            transform: scale(1.1);
+            background: var(--pine);
+        }
+
+        /* Santa Mode Styles */
+        body.santa-mode {
+            background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+            --christmas-green: #FFFFFF;
+            --christmas-gold: #FFFFFF;
+            --pine: #8B0000;
+        }
+
+        body.santa-mode header,
+        body.santa-mode .control-panel,
+        body.santa-mode .mission-card,
+        body.santa-mode .timeline-card,
+        body.santa-mode .live-tracker,
+        body.santa-mode .info-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        body.santa-mode h1,
+        body.santa-mode .section-title,
+        body.santa-mode label,
+        body.santa-mode .dish-name,
+        body.santa-mode .timeline-time,
+        body.santa-mode .countdown,
+        body.santa-mode .christmas-countdown,
+        body.santa-mode .subtitle {
+            color: white;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+            -webkit-text-fill-color: white;
+            background: none;
+        }
+
+        body.santa-mode .button {
+            background: white;
+            color: #C41E3A;
+            border-color: white;
+        }
+
+        body.santa-mode .santa-toggle {
+            background: white;
+            border-color: white;
+            box-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
     </style>
 </head>
 <body>
@@ -1335,6 +1425,7 @@
             <h1>ChristmasForge</h1>
             <p class="subtitle">Holiday Dinner Orchestration System</p>
             <p class="tagline">Synchronizing Exponential Decay Curves for Culinary Perfection</p>
+            <div id="christmasCountdown" class="christmas-countdown"></div>
         </header>
 
         <div class="control-panel">
@@ -1427,6 +1518,7 @@
                     <div style="display: flex; gap: 5px;">
                         <button type="button" class="demo-btn" id="editListBtn" onclick="toggleEditShoppingList()">✏️ Edit</button>
                         <button type="button" class="demo-btn" onclick="emailShoppingList()">📧 Email</button>
+                        <button type="button" class="demo-btn" onclick="shareShoppingList()">📋 Copy</button>
                         <button type="button" class="demo-btn" onclick="printShoppingList()">🖨️ Print</button>
                     </div>
                 </div>
@@ -1435,6 +1527,11 @@
         </div>
 
         <div id="timeline"></div>
+
+        <div id="dinnerGraphContainer" class="graph-container">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Visual Schedule</h2>
+            <canvas id="dinnerGraphCanvas"></canvas>
+        </div>
 
         <div class="live-tracker" id="liveTracker">
             <h2 class="section-title">Live Orchestration</h2>
@@ -1456,6 +1553,7 @@
     <div class="fullscreen-toggle" id="fullscreenToggle" onclick="toggleFullscreen()">⛶</div>
     <div class="snow-toggle" id="snowToggle" onclick="toggleSnow()">❄️</div>
     <div class="help-toggle" onclick="openHelp()">?</div>
+    <div class="santa-toggle" id="santaToggle" onclick="toggleSantaMode()">🎅</div>
     <audio id="christmasMusic" loop>
         <source src="https://www.bensound.com/bensound-music/bensound-christmastime.mp3" type="audio/mpeg">
     </audio>
@@ -1779,6 +1877,24 @@
             }
         }
 
+        function shareShoppingList() {
+            const ingredients = getCurrentShoppingList();
+
+            if (ingredients.length === 0) {
+                alert('Add some dishes to generate a shopping list first!');
+                return;
+            }
+
+            const text = "Christmas Dinner Shopping List:\n\n" + ingredients.map(ing => `- [ ] ${ing}`).join('\n') + "\n\nGenerated by ChristmasForge";
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Shopping list copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy list: ', err);
+                alert('Failed to copy to clipboard.');
+            });
+        }
+
         function emailShoppingList() {
             const ingredients = getCurrentShoppingList();
 
@@ -1810,6 +1926,7 @@
                 <html>
                 <head>
                     <title>ChristmasForge Shopping List</title>
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
                     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Crimson+Text&display=swap" rel="stylesheet">
                     <style>
                         body { font-family: 'Crimson Text', serif; padding: 40px; max-width: 800px; margin: 0 auto; color: #333; }
@@ -1818,13 +1935,18 @@
                         .print-item { padding: 8px 0; border-bottom: 1px dotted #ccc; break-inside: avoid; display: flex; align-items: center; font-size: 1.2rem; }
                         .checkbox { display: inline-block; width: 16px; height: 16px; border: 1px solid #333; margin-right: 12px; }
                         .footer { margin-top: 40px; font-style: italic; font-size: 0.9rem; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+                        @media (max-width: 600px) {
+                            body { padding: 20px; }
+                            h1 { font-size: 1.8rem; }
+                            .print-list { columns: 1; }
+                        }
                     </style>
                 </head>
                 <body>
                     <h1>🎄 Christmas Dinner Shopping List</h1>
                     <ul class="print-list">${listHtml}</ul>
                     <div class="footer">Generated by ChristmasForge on ${new Date().toLocaleDateString()}</div>
-                    <script>window.onload = () => { window.print(); setTimeout(() => window.close(), 500); };${'</' + 'script>'}
+                    <script>window.onload = () => { window.print(); };${'</' + 'script>'}
                 </body>
                 </html>
             `);
@@ -1924,6 +2046,7 @@
                 <html>
                 <head>
                     <title>ChristmasForge Schedule</title>
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
                     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Crimson+Text&display=swap" rel="stylesheet">
                     <style>
                         body { font-family: 'Crimson Text', serif; padding: 40px; max-width: 800px; margin: 0 auto; color: #333; }
@@ -1938,6 +2061,13 @@
                         .serve-row .time { color: #C41E3A; font-size: 1.3rem; }
                         .serve-row .action { color: #C41E3A; font-size: 1.3rem; }
                         .footer { margin-top: 40px; font-style: italic; font-size: 0.9rem; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+                        @media (max-width: 600px) {
+                            body { padding: 15px; }
+                            h1 { font-size: 1.5rem; margin-bottom: 20px; }
+                            th, td { padding: 8px 5px; font-size: 0.9rem; }
+                            .time { width: 70px; font-size: 1rem; }
+                            .action { font-size: 1rem; }
+                        }
                     </style>
                 </head>
                 <body>
@@ -1956,7 +2086,7 @@
                         </tbody>
                     </table>
                     <div class="footer">Generated by ChristmasForge on ${new Date().toLocaleDateString()}</div>
-                    <script>window.onload = () => { window.print(); setTimeout(() => window.close(), 500); };${'</' + 'script>'}
+                    <script>window.onload = () => { window.print(); };${'</' + 'script>'}
                 </body>
                 </html>
             `);
@@ -2099,6 +2229,7 @@
             renderPrepTasks();
             updateMissionControl();
             document.getElementById('timeline').innerHTML = '';
+            document.getElementById('dinnerGraphContainer').style.display = 'none';
             document.getElementById('liveTracker').classList.remove('active');
             
             updateActiveMenuBadge('');
@@ -2132,6 +2263,7 @@
             renderDishes(); // This will show an empty dish list
             updateMissionControl(); // This will clear thaw clock and ingredients
             document.getElementById('timeline').innerHTML = '';
+            document.getElementById('dinnerGraphContainer').style.display = 'none';
             renderStovetopTasks();
             renderPrepTasks();
             document.getElementById('liveTracker').classList.remove('active');
@@ -2323,6 +2455,7 @@
             });
 
             renderTimeline(timeline, warnings);
+            renderDinnerGraph(timeline);
             startLiveTracking(timeline, serveDate);
             saveState();
         }
@@ -2407,6 +2540,124 @@
             } else {
                 container.scrollIntoView({ behavior: 'smooth' });
             }
+        }
+
+        function renderDinnerGraph(timeline) {
+            const container = document.getElementById('dinnerGraphContainer');
+            const canvas = document.getElementById('dinnerGraphCanvas');
+            
+            if (!timeline || timeline.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'block';
+            const ctx = canvas.getContext('2d');
+            
+            // 1. Determine Time Range
+            let minTime = timeline[0].startTime.getTime();
+            let maxTime = timeline[0].serveTime.getTime();
+            
+            // Add padding (15 mins before first start)
+            minTime -= 15 * 60000;
+            const totalDuration = maxTime - minTime;
+            
+            // 2. Setup Canvas Dimensions
+            const rowHeight = 40;
+            const headerHeight = 40;
+            const padding = 20;
+            const width = container.clientWidth - padding * 2;
+            const height = headerHeight + (timeline.length * rowHeight) + padding;
+            
+            // Handle high DPI
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+            ctx.scale(dpr, dpr);
+            
+            // Clear
+            ctx.clearRect(0, 0, width, height);
+            
+            // Helper to map time to X
+            const timeToX = (t) => 150 + ((t - minTime) / totalDuration) * (width - 170);
+            
+            // 3. Draw Grid (Time markers)
+            ctx.font = "12px 'Crimson Text'";
+            ctx.fillStyle = "rgba(255,255,255,0.7)";
+            ctx.strokeStyle = "rgba(255,255,255,0.1)";
+            ctx.textAlign = "center";
+            
+            const startHour = new Date(minTime);
+            startHour.setMinutes(0, 0, 0);
+            if (startHour.getTime() < minTime) startHour.setTime(startHour.getTime() + 3600000);
+            
+            for (let t = startHour.getTime(); t <= maxTime; t += 1800000) { // 30 mins
+                const x = timeToX(t);
+                if (x > 150) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, headerHeight);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                    
+                    const date = new Date(t);
+                    const timeStr = date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    ctx.fillText(timeStr, x, 25);
+                }
+            }
+            
+            // Draw Serve Line
+            const serveX = timeToX(maxTime);
+            ctx.strokeStyle = "#C41E3A";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(serveX, 0);
+            ctx.lineTo(serveX, height);
+            ctx.stroke();
+            ctx.fillStyle = "#C41E3A";
+            ctx.fillText("SERVE", serveX, 15);
+            
+            // 4. Draw Rows
+            ctx.lineWidth = 1;
+            ctx.textAlign = "right";
+            ctx.textBaseline = "middle";
+            
+            timeline.forEach((item, index) => {
+                const y = headerHeight + index * rowHeight;
+                const midY = y + rowHeight / 2;
+                
+                // Label
+                ctx.fillStyle = "#FFD700";
+                ctx.font = "bold 14px 'Crimson Text'";
+                ctx.fillText(item.dish, 140, midY);
+                
+                // Bar coordinates
+                const startX = timeToX(item.startTime.getTime());
+                const endX = timeToX(item.removeTime.getTime());
+                const barWidth = Math.max(2, endX - startX);
+                const barHeight = 24;
+                const barY = midY - barHeight / 2;
+                
+                // Bar Color
+                let color = "#165B33"; // Green
+                if (item.isPrep) color = "#C0C0C0"; // Silver
+                else if (item.isStovetop) color = "#4682B4"; // Blue
+                else color = "#C41E3A"; // Red for oven
+                
+                // Draw Cook Bar
+                ctx.fillStyle = color;
+                ctx.fillRect(startX, barY, barWidth, barHeight);
+                
+                // Draw Rest Bar if applicable
+                if (item.restMinutes > 0) {
+                    const restEndX = timeToX(item.removeTime.getTime() + item.restMinutes * 60000);
+                    const restWidth = restEndX - endX;
+                    
+                    ctx.fillStyle = "rgba(255, 215, 0, 0.3)";
+                    ctx.fillRect(endX, barY + 4, restWidth, barHeight - 8);
+                }
+            });
         }
 
         function startLiveTracking(timeline, serveTime) {
@@ -2508,6 +2759,7 @@
 
             // Clear timeline and tracker as they are not part of the saved state
             document.getElementById('timeline').innerHTML = '';
+            document.getElementById('dinnerGraphContainer').style.display = 'none';
             document.getElementById('liveTracker').classList.remove('active');
         }
 
@@ -2562,6 +2814,43 @@
 
         // Initialize
         loadState();
+
+        // Christmas Countdown Logic
+        function updateChristmasCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let christmas = new Date(currentYear, 11, 25, 0, 0, 0); // Dec 25th midnight
+
+            // If it's past Christmas this year (and not today), aim for next year
+            if (now > christmas && now.getDate() !== 25) {
+                christmas.setFullYear(currentYear + 1);
+            }
+
+            const diff = christmas - now;
+
+            if (now.getMonth() === 11 && now.getDate() === 25) {
+                 document.getElementById('christmasCountdown').innerHTML = "🎄 MERRY CHRISTMAS! 🎄";
+                 return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('christmasCountdown').innerHTML = 
+                `🎅 ${days}d ${hours}h ${minutes}m ${seconds}s until Christmas 🎅`;
+        }
+        
+        setInterval(updateChristmasCountdown, 1000);
+        updateChristmasCountdown();
+
+        // Resize handler for graph
+        window.addEventListener('resize', () => {
+            if (currentTimeline && currentTimeline.length > 0) {
+                renderDinnerGraph(currentTimeline);
+            }
+        });
 
         // Music player functionality
         let musicPlaying = false;
@@ -2626,6 +2915,21 @@
             if (savedTheme === 'dark') {
                 document.body.classList.add('dark-mode');
                 document.getElementById('themeToggle').textContent = '☀️';
+            }
+        })();
+
+        // --- Santa Mode Logic ---
+        function toggleSantaMode() {
+            document.body.classList.toggle('santa-mode');
+            const isSanta = document.body.classList.contains('santa-mode');
+            localStorage.setItem('christmasForgeSanta', isSanta ? 'on' : 'off');
+        }
+
+        // Initialize Santa Mode
+        (function initSanta() {
+            const savedSanta = localStorage.getItem('christmasForgeSanta');
+            if (savedSanta === 'on') {
+                document.body.classList.add('santa-mode');
             }
         })();
 
@@ -2715,6 +3019,7 @@
             renderDishes();
             updateMissionControl();
             document.getElementById('timeline').innerHTML = '';
+            document.getElementById('dinnerGraphContainer').style.display = 'none';
             document.getElementById('liveTracker').classList.remove('active');
             
             // Helper to highlight elements
